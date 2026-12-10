@@ -1,8 +1,7 @@
 import type { NextConfig } from 'next'
 
-// Content-Security-Policy vorerst nur im Beobachtungsmodus (Report-Only): Verstöße erscheinen
-// in der Browser-Konsole, blockiert wird nichts. Nach einigen Wochen ohne Meldungen auf
-// `Content-Security-Policy` umstellen.
+// Content-Security-Policy: seit 10.12.2026 aktiv (vorher ab 07.12. Report-Only, ohne Meldungen).
+// Bei Problemen vorübergehend den Header-Namen wieder auf `Content-Security-Policy-Report-Only` setzen.
 const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
@@ -21,7 +20,7 @@ const sicherheitsHeader = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
-  { key: 'Content-Security-Policy-Report-Only', value: csp },
+  { key: 'Content-Security-Policy', value: csp },
 ]
 
 const nextConfig: NextConfig = {
